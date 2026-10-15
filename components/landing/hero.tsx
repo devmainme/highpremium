@@ -23,13 +23,13 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/50 to-ink" aria-hidden="true" />
 
       <div className="mx-auto flex max-w-4xl flex-col items-center px-6 pb-16 pt-32 text-center">
-        <SectionBadge>Atendimento em Brasília - DF</SectionBadge>
+        <SectionBadge>Atendimento em Cabo Frio, Búzios</SectionBadge>
         <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
           Manutenção <Highlight>preventiva</Highlight>,<br className="hidden sm:block" /> padrão concessionária
         </h1>
         <p className="mt-6 max-w-xl text-pretty leading-relaxed text-white/75 md:text-lg">
           Produtos originais, oficina limpa e organizada e um atendimento que explica cada detalhe antes de executar.
-          São {site.yearsExperience} anos de experiência cuidando do seu carro com transparência.
+          São mais de {site.yearsExperience} anos de experiência cuidando do seu carro com transparência.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a

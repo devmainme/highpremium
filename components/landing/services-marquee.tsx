@@ -1,13 +1,16 @@
 const items = [
-  'Troca de óleo de câmbio automático',
-  'Alinhamento 3D',
-  'Injeção eletrônica',
-  'Sistema de freio',
-  'Suspensão',
-  'Balanceamento',
+  'Funilaria',
+  'Pintura',
+  'Câmbio automático',
+  'Embreagem e câmbio',
+  'Referência em seguros',
+  'Mecânica geral',
   'Revisão preventiva',
-  'Troca de óleo de motor',
-  'Filtros originais',
+  'Injeção eletrônica',
+  'Suspensão e direção',
+  'Ar condicionado',
+  'Freios',
+  'Troca de óleo e filtros',
 ]
 
 export function ServicesMarquee() {

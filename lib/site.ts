@@ -8,8 +8,8 @@ export const site = {
   mapsEmbed: 'https://www.google.com/maps?q=R.+Poeta+Vitorino+Carri%C3%A7o,+100,+Jardim+Olinda&output=embed',
   instagramUrl: 'https://instagram.com/',
   googleReviewsUrl: 'https://www.google.com/maps',
-  yearsExperience: 34,
-  yearsBrand: 7,
+  yearsExperience: 5,
+  yearsBrand: 3,
 }
 
 export const navLinks = [

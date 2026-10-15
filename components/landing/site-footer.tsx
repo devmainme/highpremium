@@ -3,12 +3,12 @@ import { Logo } from './logo'
 import { navLinks, site } from '@/lib/site'
 
 const services = [
-  'Troca de óleo de câmbio automático',
-  'Troca de óleo de motor',
-  'Alinhamento e balanceamento',
-  'Sistema de freio',
-  'Sistema de suspensão',
-  'Injeção eletrônica',
+  'Funilaria e Pintura',
+  'Câmbio Automático e Embreagem',
+  'Troca de Óleo e Filtros',
+  'Injeção Eletrônica',
+  'Suspensão e Direção',
+  'Freios',
 ]
 
 const socials = [

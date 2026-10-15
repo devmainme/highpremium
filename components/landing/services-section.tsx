@@ -1,43 +1,55 @@
-import { ArrowUpRight, CircleGauge, Cog, Disc3, Droplets, Wrench } from 'lucide-react'
+import { ArrowUpRight, Droplets, Wrench, Hammer, Zap, Wind, Brake, CircleGauge } from 'lucide-react'
 import { Highlight, SectionBadge } from './section-badge'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const services = [
   {
-    icon: Cog,
-    title: 'Troca de óleo de câmbio automático',
+    icon: Hammer,
+    title: 'Funilaria e Pintura',
     description:
-      'O serviço que mais evita prejuízo no seu carro. Fluido correto para cada modelo, procedimento completo e histórico registrado.',
-    tags: ['Fluido especificado', 'Filtro e junta'],
+      'Trabalho de qualidade com precisão em cada detalhe. Equipamentos modernos para restaurar a aparência e proteção do seu veículo.',
+    tags: ['Pintura de qualidade', 'Funilaria precisa'],
+    featured: true,
+  },
+  {
+    icon: Wrench,
+    title: 'Câmbio Automático e Embreagem',
+    description: 'Fluido especificado e procedimento completo. Diagnóstico apurado e serviço que devolve a performance do seu carro.',
+    tags: ['Fluido especificado', 'Diagnóstico completo'],
     featured: true,
   },
   {
     icon: Droplets,
-    title: 'Troca de óleo de motor',
-    description: 'Óleos originais e de marcas líderes, filtros de linha e checklist preventivo incluso em cada passagem.',
-    tags: ['Checklist incluso', 'Produtos originais'],
-    featured: true,
+    title: 'Troca de Óleo e Filtros',
+    description: 'Óleos originais e de marcas líderes, com checklist preventivo incluso em cada passagem.',
+    tags: ['Produtos originais', 'Checklist incluso'],
   },
   {
-    icon: Disc3,
-    title: 'Alinhamento e balanceamento',
-    description: 'Alinhamento 3D com equipamento de precisão. Seu carro para de puxar para o lado e o pneu dura muito mais.',
-    tags: ['Tecnologia 3D'],
+    icon: Zap,
+    title: 'Injeção Eletrônica',
+    description: 'Diagnóstico e limpeza com equipamento de precisão. Seu carro volta a funcionar perfeitamente.',
+    tags: ['Equipamento de precisão'],
   },
   {
     icon: CircleGauge,
-    title: 'Sistema de freio',
+    title: 'Suspensão e Direção',
+    description:
+      'Amortecedores, molas, buchas e pivôs. Conforto e estabilidade de volta, com peças de marcas reconhecidas.',
+    tags: ['Peças de linha'],
+  },
+  {
+    icon: Brake,
+    title: 'Freios',
     description:
       'Pastilhas, discos e fluido avaliados por quem entende. Segurança conferida item por item antes de qualquer troca.',
     tags: ['Laudo antes do serviço'],
   },
   {
-    icon: Wrench,
-    title: 'Sistema de suspensão',
-    description:
-      'Amortecedores, molas, buchas e pivôs. Conforto e estabilidade de volta, com peças de marcas reconhecidas.',
-    tags: ['Peças de linha'],
+    icon: Wind,
+    title: 'Ar Condicionado',
+    description: 'Limpeza, recarga e manutenção preventiva. Seu ar volta a gelado com conforto garantido.',
+    tags: ['Manutenção preventiva'],
   },
 ]
 
@@ -107,8 +119,8 @@ export function ServicesSection() {
             />
             <h3 className="text-2xl font-bold uppercase leading-tight">{'Não achou o serviço que precisa?'}</h3>
             <p className="mt-4 leading-relaxed text-white/90">
-              Fazemos mecânica geral, injeção eletrônica, revisões completas e diagnóstico. Chame no WhatsApp e conte o
-              que está acontecendo com o seu carro.
+              Fazemos mecânica geral, revisões completas e diagnóstico. Chame no WhatsApp e conte o que está acontecendo
+              com o seu carro.
             </p>
             <div className="relative mt-auto pt-8">
               <a
