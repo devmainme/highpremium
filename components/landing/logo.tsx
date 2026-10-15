@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 
 export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
   return (
-    <a href="#inicio" className={cn('flex items-center gap-2', className)} aria-label="Oficina Motriz - início">
+    <a href="#inicio" className={cn('flex items-center gap-2', className)} aria-label="High Premium - início">
       <span className="flex size-9 items-center justify-center rounded-full bg-ink text-brand">
         <Cog className="size-5" aria-hidden="true" />
       </span>
@@ -14,9 +14,9 @@ export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; cl
             tone === 'dark' ? 'text-ink/60' : 'text-white/60',
           )}
         >
-          Oficina
+          High
         </span>
-        <span className="font-heading text-lg font-extrabold uppercase tracking-tight text-brand">Motriz</span>
+        <span className="font-heading text-lg font-extrabold uppercase tracking-tight text-brand">Premium</span>
       </span>
     </a>
   )

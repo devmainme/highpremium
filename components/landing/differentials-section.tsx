@@ -43,7 +43,7 @@ export function DifferentialsSection() {
     <section id="diferenciais" className="bg-grid-light py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <SectionBadge tone="light">Por que a Motriz</SectionBadge>
+          <SectionBadge tone="light">Por que a High Premium</SectionBadge>
           <h2 className="mt-5 text-balance text-3xl font-bold uppercase leading-[1.05] tracking-tight text-ink md:text-5xl">
             Aqui você <Highlight>conhece</Highlight>, você <Highlight>confia</Highlight>
           </h2>

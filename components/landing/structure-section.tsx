@@ -42,7 +42,7 @@ const areas = [
 
 const stats = [
   { value: String(site.yearsExperience), label: 'anos de experiência no ramo' },
-  { value: String(site.yearsBrand), label: 'anos de Oficina Motriz' },
+  { value: String(site.yearsBrand), label: 'anos de High Premium' },
   { value: '12x', label: 'parcelamento sem susto' },
   { value: '100%', label: 'produtos originais e de marca' },
 ]
