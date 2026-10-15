@@ -1,4 +1,4 @@
-import { ArrowUpRight, Droplets, Wrench, Hammer, Zap, Wind, Brake, CircleGauge } from 'lucide-react'
+import { ArrowUpRight, Droplets, Wrench, Hammer, Zap, Wind, AlertCircle, CircleGauge } from 'lucide-react'
 import { Highlight, SectionBadge } from './section-badge'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -39,7 +39,7 @@ const services = [
     tags: ['Peças de linha'],
   },
   {
-    icon: Brake,
+    icon: AlertCircle,
     title: 'Freios',
     description:
       'Pastilhas, discos e fluido avaliados por quem entende. Segurança conferida item por item antes de qualquer troca.',
