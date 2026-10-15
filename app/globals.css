@@ -32,34 +32,34 @@
 
 @layer base {
   * {
-    border-color: var(--border);
-    outline-color: var(--ring);
+    @apply border-current outline-ring/50;
   }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    @apply bg-background text-foreground;
   }
   h1,
   h2,
   h3 {
-    font-family: var(--font-heading, system-ui, sans-serif);
+    @apply font-heading;
   }
 }
 
-@utility bg-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
+@layer utilities {
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
 
-@utility bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(0 0 0 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
 }
