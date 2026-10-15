@@ -7,9 +7,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' })
 
 export const metadata: Metadata = {
-  title: 'Oficina Motriz | Manutenção preventiva padrão concessionária',
+  title: 'High Premium | Manutenção preventiva padrão concessionária',
   description:
-    'Oficina mecânica com padrão concessionária: produtos originais, oficina limpa e organizada e atendimento transparente. Agende pelo WhatsApp.',
+    'High Premium - Oficina mecânica com padrão concessionária: produtos originais, oficina limpa e organizada e atendimento transparente. Agende pelo WhatsApp.',
   generator: 'v0.app',
   icons: {
     icon: [
