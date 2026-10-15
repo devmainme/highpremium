@@ -26,7 +26,7 @@ export function ContactSection() {
               href={site.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 animate-pulse-button"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               Agendar pelo WhatsApp

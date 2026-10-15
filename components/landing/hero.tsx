@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section id="inicio" className="relative isolate flex min-h-[640px] items-center overflow-hidden bg-ink text-white md:h-svh md:max-h-[900px]">
       <Image
-        src="/images/hero.png"
+        src="/fachada.jpeg"
         alt=""
         fill
         priority
@@ -36,7 +36,7 @@ export function Hero() {
             href={site.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 animate-pulse-button"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             Agendar meu horário

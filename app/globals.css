@@ -49,14 +49,25 @@
       transform: translateX(-50%);
     }
   }
+
+  @keyframes pulse-button {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  --animate-pulse-button: pulse-button 2s ease-in-out infinite;
 }
 
 :root {
   color-scheme: light;
   --ink: #15171b;
   --ink-soft: #1d2025;
-  --brand: #f26522;
-  --brand-soft: #fde4d6;
+  --brand: #FFD700;
+  --brand-soft: #FFF8DC;
 
   --background: #ffffff;
   --foreground: #1c1f23;
@@ -64,7 +75,7 @@
   --card-foreground: #1c1f23;
   --popover: #ffffff;
   --popover-foreground: #1c1f23;
-  --primary: #f26522;
+  --primary: #FFD700;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f5;
   --secondary-foreground: #1c1f23;
@@ -75,7 +86,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: #e4e4e7;
   --input: #e4e4e7;
-  --ring: #f26522;
+  --ring: #FFD700;
   --radius: 0.75rem;
 }
 
