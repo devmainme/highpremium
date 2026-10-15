@@ -1,62 +1,57 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Highlight, SectionBadge } from './section-badge'
-import { cn } from '@/lib/utils'
 
 const galleryItems = [
-  {
-    id: 1,
-    image: '/1.jpeg',
-    aspect: 'landscape',
-  },
-  {
-    id: 2,
-    image: '/2.jpeg',
-    aspect: 'portrait',
-  },
-  {
-    id: 3,
-    image: '/3.jpeg',
-    aspect: 'landscape',
-  },
-  {
-    id: 4,
-    image: '/4.jpeg',
-    aspect: 'landscape',
-  },
-  {
-    id: 5,
-    image: '/5.jpeg',
-    aspect: 'portrait',
-  },
-  {
-    id: 6,
-    image: '/6.jpeg',
-    aspect: 'landscape',
-  },
-  {
-    id: 7,
-    image: '/7.jpeg',
-    aspect: 'landscape',
-  },
+  { id: 1, image: '/1.jpeg' },
+  { id: 2, image: '/2.jpeg' },
+  { id: 3, image: '/3.jpeg' },
+  { id: 4, image: '/4.jpeg' },
+  { id: 5, image: '/5.jpeg' },
+  { id: 6, image: '/6.jpeg' },
+  { id: 7, image: '/7.jpeg' },
+]
+
+const stats = [
+  { value: '5+', label: 'anos de experiência no ramo' },
+  { value: '3+', label: 'anos de High Premium' },
+  { value: '12x', label: 'parcelamento sem susto' },
+  { value: '100%', label: 'produtos originais e de marca' },
 ]
 
 export function StructureSection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const [autoPlay, setAutoPlay] = useState(true)
+
+  useEffect(() => {
+    if (selectedIndex === null || !autoPlay) return
+
+    const interval = setInterval(() => {
+      setSelectedIndex((prev) => (prev === null ? 0 : (prev + 1) % galleryItems.length))
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [selectedIndex, autoPlay])
 
   const handleNext = () => {
-    if (selectedIndex !== null) {
+    if (selectedIndex === null) {
+      setSelectedIndex(0)
+    } else {
       setSelectedIndex((selectedIndex + 1) % galleryItems.length)
     }
+    setAutoPlay(false)
   }
 
   const handlePrev = () => {
-    if (selectedIndex !== null) {
+    if (selectedIndex === null) {
+      setSelectedIndex(galleryItems.length - 1)
+    } else {
       setSelectedIndex((selectedIndex - 1 + galleryItems.length) % galleryItems.length)
     }
+    setAutoPlay(false)
   }
 
   return (
@@ -73,32 +68,63 @@ export function StructureSection() {
           </p>
         </div>
 
-        {/* Galeria Masonry */}
-        <div className="mt-14 grid auto-rows-[280px] grid-cols-1 gap-4 md:grid-cols-3 md:auto-rows-[320px]">
-          {galleryItems.map((item, index) => (
-            <button
-              key={item.id}
-              onClick={() => setSelectedIndex(index)}
-              className={cn(
-                'group relative overflow-hidden rounded-2xl border border-white/10 hover:border-brand/40 transition-all duration-300',
-                item.aspect === 'portrait' && 'md:row-span-2',
-                index === 3 && 'md:col-span-2',
-              )}
-            >
+        {/* Galeria de Slides */}
+        <div className="mt-14 relative">
+          <button
+            onClick={() => setSelectedIndex(0)}
+            className="relative w-full overflow-hidden rounded-3xl group cursor-pointer"
+          >
+            <div className="relative aspect-video w-full bg-black/20">
               <Image
-                src={item.image}
-                alt={`Galeria ${item.id}`}
+                src={galleryItems[0].image}
+                alt="Galeria"
                 fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover group-hover:scale-110 transition-transform duration-500"
+                sizes="100vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="bg-brand text-ink px-6 py-2 rounded-full font-semibold text-sm">Ver em tela cheia</span>
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="bg-brand text-ink px-6 py-3 rounded-full font-semibold">Ver galeria</span>
               </div>
-            </button>
-          ))}
+            </div>
+          </button>
+
+          {/* Miniaturas */}
+          <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+            {galleryItems.map((item, idx) => (
+              <button
+                key={idx}
+                onClick={() => setSelectedIndex(idx)}
+                className="relative flex-shrink-0 w-24 h-20 rounded-2xl overflow-hidden border-2 border-transparent hover:border-brand transition-colors"
+              >
+                <Image
+                  src={item.image}
+                  alt={`Foto ${idx + 1}`}
+                  fill
+                  sizes="100px"
+                  className="object-cover"
+                />
+                {idx === selectedIndex && (
+                  <div className="absolute inset-0 border-2 border-brand rounded-2xl" />
+                )}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {/* Estatísticas */}
+        <dl className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse items-center rounded-3xl border border-white/10 bg-white/[0.03] px-4 py-8 text-center"
+            >
+              <dt className="mt-2 text-sm text-white/60">{stat.label}</dt>
+              <dd className="font-heading text-4xl font-bold text-brand md:text-6xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* Modal Fullscreen */}
@@ -107,7 +133,7 @@ export function StructureSection() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
           onClick={() => setSelectedIndex(null)}
         >
-          <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             {/* Botão fechar */}
             <button
               onClick={() => setSelectedIndex(null)}
@@ -144,13 +170,15 @@ export function StructureSection() {
                 {galleryItems.map((_, idx) => (
                   <button
                     key={idx}
-                    onClick={() => setSelectedIndex(idx)}
-                    className={cn(
-                      'transition-all duration-300 rounded-full',
+                    onClick={() => {
+                      setSelectedIndex(idx)
+                      setAutoPlay(false)
+                    }}
+                    className={`transition-all duration-300 rounded-full ${
                       idx === selectedIndex 
                         ? 'bg-brand w-8 h-2' 
                         : 'bg-white/30 w-2 h-2 hover:bg-white/50'
-                    )}
+                    }`}
                     aria-label={`Ir para foto ${idx + 1}`}
                   />
                 ))}
