@@ -69,26 +69,55 @@ export function StructureSection() {
         </div>
 
         {/* Galeria de Slides */}
-        <div className="mt-14 relative">
-          <button
-            onClick={() => setSelectedIndex(0)}
-            className="relative w-full overflow-hidden rounded-3xl group cursor-pointer"
-          >
+        <div className="mt-14 relative group">
+          <div className="relative w-full overflow-hidden rounded-3xl">
             <div className="relative aspect-video w-full bg-black/20">
               <Image
-                src={galleryItems[0].image}
+                src={galleryItems[selectedIndex ?? 0].image}
                 alt="Galeria"
                 fill
                 sizes="100vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="bg-brand text-ink px-6 py-3 rounded-full font-semibold">Ver galeria</span>
-              </div>
             </div>
-          </button>
+
+            {/* Setas de navegação na foto */}
+            <button
+              onClick={handlePrev}
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 flex size-12 items-center justify-center rounded-full bg-brand text-ink hover:bg-brand/90 transition-all opacity-0 group-hover:opacity-100"
+              aria-label="Foto anterior"
+            >
+              <ChevronLeft className="size-6" />
+            </button>
+
+            <button
+              onClick={handleNext}
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex size-12 items-center justify-center rounded-full bg-brand text-ink hover:bg-brand/90 transition-all opacity-0 group-hover:opacity-100"
+              aria-label="Próxima foto"
+            >
+              <ChevronRight className="size-6" />
+            </button>
+
+            {/* Indicadores na foto */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+              {galleryItems.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    setSelectedIndex(idx)
+                    setAutoPlay(false)
+                  }}
+                  className={`transition-all duration-300 rounded-full ${
+                    idx === (selectedIndex ?? 0)
+                      ? 'bg-brand w-8 h-2'
+                      : 'bg-white/40 w-2 h-2 hover:bg-white/60'
+                  }`}
+                  aria-label={`Ir para foto ${idx + 1}`}
+                />
+              ))}
+            </div>
+          </div>
 
           {/* Miniaturas */}
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
