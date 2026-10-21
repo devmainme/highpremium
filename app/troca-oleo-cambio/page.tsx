@@ -215,10 +215,6 @@ export default function BlackFridayCambioPage() {
           </div>
         </section>
 
-        <div className="flex justify-center bg-ink pb-20">
-          <WhatsAppButton label="Garantir promoção no meu carro" />
-        </div>
-
         <section className="bg-white py-24 text-ink md:py-32">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
             <div>
