@@ -141,7 +141,7 @@ export default function BlackFridayCambioPage() {
             </p>
             <div className="mt-10 flex flex-col items-center gap-4">
               <p className="text-sm font-semibold uppercase tracking-widest text-white/80">
-                Antecipe a Black Friday e garanta a condição antes que o prazo acabe
+                Vagas limitadas: antecipe a Black Friday antes que a agenda lote
               </p>
               <PromoCountdown />
             </div>

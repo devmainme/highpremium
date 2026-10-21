@@ -8,7 +8,7 @@ export const site = {
   mapsEmbed: 'https://www.google.com/maps?q=R.+Poeta+Vitorino+Carri%C3%A7o,+100,+Jardim+Olinda&output=embed',
   instagramUrl: 'https://instagram.com/',
   googleReviewsUrl: 'https://www.google.com/maps',
-  promoEndsAt: '2026-11-27T23:59:59-03:00', // fim da Black Friday (27/11/2026)
+  promoEndsAt: '2026-10-28T23:59:59-03:00', // fim da promoção: 7 dias a partir de 21/10/2026
   yearsExperience: 5,
   yearsBrand: 3,
 }
