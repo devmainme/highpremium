@@ -164,6 +164,22 @@ export default function BlackFridayRevisaoPage() {
                 </article>
               ))}
             </div>
+
+            <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-brand/40 bg-brand/10 p-7 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-4">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-ink">
+                  <Droplets className="size-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Bônus da promoção</p>
+                  <h3 className="mt-1 text-xl font-bold uppercase leading-tight">Ganhe lavagem completa</h3>
+                  <p className="mt-2 leading-relaxed text-white/70">
+                    Lavagem do veículo com lavagem do motor inclusa: lava o carro todo, aspira e limpa a parte interna e o
+                    motor.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
