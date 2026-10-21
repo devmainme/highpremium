@@ -49,6 +49,20 @@ const steps = [
   { title: 'Retire o carro', text: 'Você recebe o carro com tudo o que foi feito explicado em detalhes.' },
 ]
 
+function WhatsAppButton({ label, className = '' }: { label: string; className?: string }) {
+  return (
+    <a
+      href={site.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 animate-pulse-button ${className}`}
+    >
+      <MessageCircle className="size-5" aria-hidden="true" />
+      {label}
+    </a>
+  )
+}
+
 export default function BlackFridayCambioPage() {
   return (
     <>
@@ -147,6 +161,10 @@ export default function BlackFridayCambioPage() {
           </div>
         </section>
 
+        <div className="flex justify-center bg-ink pb-20">
+          <WhatsAppButton label="Garantir promoção no meu carro" />
+        </div>
+
         <section className="bg-white py-24 text-ink md:py-32">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
             <div>
@@ -172,6 +190,9 @@ export default function BlackFridayCambioPage() {
               ))}
             </ul>
           </div>
+          <div className="mx-auto mt-14 flex max-w-6xl justify-center px-6">
+            <WhatsAppButton label="Agendar meu horário" />
+          </div>
         </section>
 
         <section className="bg-ink bg-grid-dark py-24 text-white md:py-32">
@@ -191,6 +212,9 @@ export default function BlackFridayCambioPage() {
                 </li>
               ))}
             </ol>
+            <div className="mt-14 flex justify-center">
+              <WhatsAppButton label="Quero aproveitar a Black Friday" />
+            </div>
           </div>
         </section>
 
@@ -215,6 +239,16 @@ export default function BlackFridayCambioPage() {
           </div>
         </section>
       </main>
+
+      <a
+        href={site.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp"
+        className="fixed bottom-6 right-6 z-50 flex size-16 items-center justify-center rounded-full bg-brand text-ink shadow-2xl shadow-brand/40 animate-pulse-button"
+      >
+        <MessageCircle className="size-7" aria-hidden="true" />
+      </a>
 
       <footer className="border-t border-brand/20 bg-ink text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
