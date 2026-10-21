@@ -68,7 +68,13 @@ export default function BlackFridayCambioPage() {
     <>
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-black/5 bg-white/95 py-2.5 pl-5 pr-2.5 shadow-lg shadow-black/10 backdrop-blur">
-          <img src="/logo-highpremium.jpg" alt="High Premium" className="h-11 w-auto rounded-md" />
+          <div className="flex items-center gap-3">
+            <img src="/logo-highpremium.jpg" alt="" className="h-11 w-auto rounded-md" />
+            <span className="flex flex-col leading-none">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-ink/60">High</span>
+              <span className="font-heading text-lg font-extrabold uppercase tracking-tight text-brand">Premium</span>
+            </span>
+          </div>
           <a
             href={site.whatsappUrl}
             target="_blank"
@@ -105,7 +111,11 @@ export default function BlackFridayCambioPage() {
               Condição especial só nesta Black Friday para cuidar do câmbio do seu carro com fluido especificado e
               procedimento completo, em Cabo Frio, Búzios.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand/50 bg-brand/15 px-5 py-2 text-sm font-bold uppercase tracking-wide text-brand">
+              <Droplets className="size-4" aria-hidden="true" />
+              Bônus: lavagem completa com lavagem do motor
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a
                 href={site.whatsappUrl}
                 target="_blank"
@@ -164,21 +174,43 @@ export default function BlackFridayCambioPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-brand/40 bg-brand/10 p-7 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-center gap-4">
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-ink">
-                  <Droplets className="size-6" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Bônus da promoção</p>
-                  <h3 className="mt-1 text-xl font-bold uppercase leading-tight">Ganhe lavagem completa</h3>
-                  <p className="mt-2 leading-relaxed text-white/70">
-                    Lavagem do veículo com lavagem do motor inclusa: lava o carro todo, aspira e limpa a parte interna e o
-                    motor.
-                  </p>
-                </div>
-              </div>
+        <section className="bg-brand py-20 text-ink md:py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2 text-xs font-extrabold uppercase tracking-[0.25em] text-brand">
+                <Droplets className="size-4" aria-hidden="true" />
+                Bônus da promoção
+              </span>
+              <h2 className="mt-5 text-balance text-3xl font-bold uppercase leading-[1.05] tracking-tight md:text-5xl">
+                Ganhe <span className="underline decoration-ink decoration-4 underline-offset-8">lavagem completa</span> de bônus
+              </h2>
+              <p className="mt-5 text-pretty leading-relaxed text-ink/80">
+                Lavagem do veículo com lavagem do motor inclusa na promoção da troca de óleo do câmbio.
+              </p>
+            </div>
+            <ul className="mt-12 grid gap-4 md:grid-cols-3">
+              {['Lava o carro todo', 'Aspira o interior', 'Limpa a parte interna e o motor'].map((item) => (
+                <li key={item} className="flex items-center gap-4 rounded-2xl bg-ink px-6 py-5 font-semibold text-white">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-ink">
+                    <Check className="size-4" aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-12 flex justify-center">
+              <a
+                href={site.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 font-semibold text-white shadow-xl shadow-ink/30 transition-transform hover:-translate-y-0.5 animate-pulse-button"
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Quero minha lavagem de bônus
+              </a>
             </div>
           </div>
         </section>
@@ -246,7 +278,7 @@ export default function BlackFridayCambioPage() {
               Black Friday na High Premium
             </h2>
             <p className="mt-5 max-w-xl text-pretty leading-relaxed text-ink/80">
-              Garanta o seu horário pelo WhatsApp. Atendemos poucos carros por dia para dar atenção total a cada um.
+              Garanta o seu horário pelo WhatsApp e ganhe lavagem completa de bônus. Atendemos poucos carros por dia para dar atenção total a cada um.
             </p>
             <div className="mt-8 flex flex-col items-center gap-4">
               <p className="text-sm font-bold uppercase tracking-widest">Corra, a promoção termina em</p>
@@ -280,7 +312,13 @@ export default function BlackFridayCambioPage() {
 
       <footer className="border-t border-brand/20 bg-ink pb-24 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
-          <img src="/logo-highpremium.jpg" alt="High Premium" className="h-16 w-auto rounded-md" />
+          <div className="flex items-center gap-3">
+            <img src="/logo-highpremium.jpg" alt="" className="h-16 w-auto rounded-md" />
+            <span className="flex flex-col leading-none">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-white/60">High</span>
+              <span className="font-heading text-lg font-extrabold uppercase tracking-tight text-brand">Premium</span>
+            </span>
+          </div>
           <p className="flex items-center gap-2 text-sm text-white/60">
             <MapPin className="size-4 text-brand" aria-hidden="true" />
             {site.address}
