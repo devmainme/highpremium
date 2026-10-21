@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ArrowRight, Check, CreditCard, Droplets, MapPin, MessageCircle, ShieldCheck, Tag, Timer, Wrench } from 'lucide-react'
 import { Logo } from '@/components/landing/logo'
+import { PromoCountdown } from '@/components/landing/promo-countdown'
 import { Highlight, SectionBadge } from '@/components/landing/section-badge'
 import { site } from '@/lib/site'
 
@@ -129,6 +130,12 @@ export default function BlackFridayCambioPage() {
               <CreditCard className="size-4 text-brand" aria-hidden="true" />
               Parcele em até <strong className="text-white">12x</strong> sem susto
             </p>
+            <div className="mt-10 flex flex-col items-center gap-4">
+              <p className="text-sm font-semibold uppercase tracking-widest text-white/80">
+                Antecipe a Black Friday e garanta a condição antes que o prazo acabe
+              </p>
+              <PromoCountdown />
+            </div>
           </div>
         </section>
 
@@ -226,6 +233,10 @@ export default function BlackFridayCambioPage() {
             <p className="mt-5 max-w-xl text-pretty leading-relaxed text-ink/80">
               Garanta o seu horário pelo WhatsApp. Atendemos poucos carros por dia para dar atenção total a cada um.
             </p>
+            <div className="mt-8 flex flex-col items-center gap-4">
+              <p className="text-sm font-bold uppercase tracking-widest">Corra, a promoção termina em</p>
+              <PromoCountdown />
+            </div>
             <a
               href={site.whatsappUrl}
               target="_blank"
