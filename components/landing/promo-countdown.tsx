@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { MessageCircle } from 'lucide-react'
 import { site } from '@/lib/site'
 
 type TimeLeft = { days: number; hours: number; minutes: number; seconds: number }
@@ -15,7 +16,7 @@ function getTimeLeft(): TimeLeft {
   }
 }
 
-export function PromoCountdown() {
+function useTimeLeft() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null)
 
   useEffect(() => {
@@ -23,6 +24,20 @@ export function PromoCountdown() {
     const id = setInterval(() => setTimeLeft(getTimeLeft()), 1000)
     return () => clearInterval(id)
   }, [])
+
+  return timeLeft
+}
+
+function Digit({ value }: { value: number }) {
+  return (
+    <span className="inline-block animate-in fade-in zoom-in-75 slide-in-from-bottom-3 duration-300">
+      {String(value).padStart(2, '0')}
+    </span>
+  )
+}
+
+export function PromoCountdown() {
+  const timeLeft = useTimeLeft()
 
   if (!timeLeft) return <div className="h-[92px]" aria-hidden="true" />
 
@@ -38,14 +53,71 @@ export function PromoCountdown() {
       {units.map(([unit, value]) => (
         <div
           key={unit}
-          className="flex w-16 flex-col items-center rounded-2xl bg-ink px-2 py-3 text-white md:w-20"
+          className="relative flex w-16 flex-col items-center overflow-hidden rounded-2xl bg-ink px-2 py-3 text-white shadow-lg shadow-brand/20 md:w-20"
         >
-          <span className="font-heading text-2xl font-extrabold tabular-nums text-brand md:text-3xl">
-            {String(value).padStart(2, '0')}
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-white/5" aria-hidden="true" />
+          <span className="relative font-heading text-2xl font-extrabold tabular-nums text-brand md:text-3xl">
+            <Digit key={value} value={value} />
           </span>
-          <span className="text-[10px] uppercase tracking-widest text-white/60">{unit}</span>
+          <span className="relative text-[10px] uppercase tracking-widest text-white/60">{unit}</span>
         </div>
       ))}
+    </div>
+  )
+}
+
+export function PromoStickyBar() {
+  const timeLeft = useTimeLeft()
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-brand text-ink shadow-[0_-10px_30px_rgba(0,0,0,0.25)]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <p className="text-xs font-extrabold uppercase leading-tight tracking-wide md:text-sm">
+          Black Friday <span className="hidden sm:inline">termina em</span>
+          <span className="block text-[10px] font-semibold normal-case tracking-normal text-ink/70 sm:hidden">
+            Corra, as vagas acabam
+          </span>
+        </p>
+
+        {timeLeft && (
+          <div
+            role="timer"
+            aria-label="Tempo restante da promoção"
+            className="flex items-center gap-1.5 font-heading text-lg font-extrabold tabular-nums md:text-2xl"
+          >
+            {timeLeft.days > 0 && (
+              <>
+                <span>
+                  <Digit key={timeLeft.days} value={timeLeft.days} />d
+                </span>
+                <span aria-hidden="true">:</span>
+              </>
+            )}
+            <span>
+              <Digit key={timeLeft.hours} value={timeLeft.hours} />h
+            </span>
+            <span aria-hidden="true">:</span>
+            <span>
+              <Digit key={timeLeft.minutes} value={timeLeft.minutes} />m
+            </span>
+            <span aria-hidden="true">:</span>
+            <span className="text-white">
+              <Digit key={timeLeft.seconds} value={timeLeft.seconds} />s
+            </span>
+          </div>
+        )}
+
+        <a
+          href={site.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 animate-pulse-button"
+        >
+          <MessageCircle className="size-4" aria-hidden="true" />
+          <span className="hidden sm:inline">Agendar agora</span>
+          <span className="sm:hidden">Agendar</span>
+        </a>
+      </div>
     </div>
   )
 }

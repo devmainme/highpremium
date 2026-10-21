@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ArrowRight, Check, CreditCard, Droplets, MapPin, MessageCircle, ShieldCheck, Tag, Timer, Wrench } from 'lucide-react'
 import { Logo } from '@/components/landing/logo'
-import { PromoCountdown } from '@/components/landing/promo-countdown'
+import { PromoCountdown, PromoStickyBar } from '@/components/landing/promo-countdown'
 import { Highlight, SectionBadge } from '@/components/landing/section-badge'
 import { site } from '@/lib/site'
 
@@ -256,12 +256,14 @@ export default function BlackFridayCambioPage() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar pelo WhatsApp"
-        className="fixed bottom-6 right-6 z-50 flex size-16 items-center justify-center rounded-full bg-brand text-ink shadow-2xl shadow-brand/40 animate-pulse-button"
+        className="fixed bottom-24 right-6 z-50 flex size-16 items-center justify-center rounded-full bg-brand text-ink shadow-2xl shadow-brand/40 animate-pulse-button"
       >
         <MessageCircle className="size-7" aria-hidden="true" />
       </a>
 
-      <footer className="border-t border-brand/20 bg-ink text-white">
+      <PromoStickyBar />
+
+      <footer className="border-t border-brand/20 bg-ink pb-24 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
           <Logo tone="light" />
           <p className="flex items-center gap-2 text-sm text-white/60">
