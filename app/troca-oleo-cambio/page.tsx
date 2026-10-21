@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ArrowRight, Check, CreditCard, Droplets, MapPin, MessageCircle, ShieldCheck, Tag, Timer, Wrench } from 'lucide-react'
-import { Logo } from '@/components/landing/logo'
 import { PromoCountdown, PromoStickyBar } from '@/components/landing/promo-countdown'
 import { Highlight, SectionBadge } from '@/components/landing/section-badge'
 import { site } from '@/lib/site'
@@ -69,7 +68,7 @@ export default function BlackFridayCambioPage() {
     <>
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-black/5 bg-white/95 py-2.5 pl-5 pr-2.5 shadow-lg shadow-black/10 backdrop-blur">
-          <Logo />
+          <img src="/logo-highpremium.jpg" alt="High Premium" className="h-11 w-auto rounded-md" />
           <a
             href={site.whatsappUrl}
             target="_blank"
@@ -265,7 +264,7 @@ export default function BlackFridayCambioPage() {
 
       <footer className="border-t border-brand/20 bg-ink pb-24 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
-          <Logo tone="light" />
+          <img src="/logo-highpremium.jpg" alt="High Premium" className="h-16 w-auto rounded-md" />
           <p className="flex items-center gap-2 text-sm text-white/60">
             <MapPin className="size-4 text-brand" aria-hidden="true" />
             {site.address}
