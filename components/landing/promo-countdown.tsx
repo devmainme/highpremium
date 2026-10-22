@@ -49,17 +49,17 @@ export function PromoCountdown() {
   ] as const
 
   return (
-    <div className="flex gap-2 md:gap-3" role="timer" aria-label="Tempo restante da promoção">
+    <div className="grid w-full max-w-md grid-cols-4 gap-2 md:gap-3" role="timer" aria-label="Tempo restante da promoção">
       {units.map(([unit, value]) => (
         <div
           key={unit}
-          className="relative flex w-16 flex-col items-center overflow-hidden rounded-2xl bg-ink px-2 py-3 text-white shadow-lg shadow-brand/20 md:w-20"
+          className="relative flex min-w-0 flex-col items-center overflow-hidden rounded-2xl bg-ink px-1 py-3 text-white shadow-lg shadow-brand/20 md:px-2"
         >
           <span className="absolute inset-x-0 top-0 h-1/2 bg-white/5" aria-hidden="true" />
-          <span className="relative font-heading text-2xl font-extrabold tabular-nums text-brand md:text-3xl">
+          <span className="relative font-heading text-xl font-extrabold tabular-nums text-brand sm:text-2xl md:text-3xl">
             <Digit key={value} value={value} />
           </span>
-          <span className="relative text-[10px] uppercase tracking-widest text-white/60">{unit}</span>
+          <span className="relative text-[9px] uppercase tracking-widest text-white/60 sm:text-[10px]">{unit}</span>
         </div>
       ))}
     </div>
@@ -83,7 +83,7 @@ export function PromoStickyBar() {
           <div
             role="timer"
             aria-label="Tempo restante da promoção"
-            className="flex items-center gap-1.5 font-heading text-lg font-extrabold tabular-nums md:text-2xl"
+            className="flex items-center gap-1 font-heading text-sm font-extrabold tabular-nums sm:gap-1.5 sm:text-lg md:text-2xl"
           >
             {timeLeft.days > 0 && (
               <>
