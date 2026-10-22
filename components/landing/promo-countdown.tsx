@@ -72,7 +72,7 @@ export function PromoStickyBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-brand text-ink shadow-[0_-10px_30px_rgba(0,0,0,0.25)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <p className="text-xs font-extrabold uppercase leading-tight tracking-wide md:text-sm">
+        <p className="min-w-0 text-xs font-extrabold uppercase leading-tight tracking-wide md:text-sm">
           Black Friday <span className="hidden sm:inline">termina em</span>
           <span className="block text-[10px] font-semibold normal-case tracking-normal text-ink/70 sm:hidden">
             Corra, as vagas acabam
@@ -83,7 +83,7 @@ export function PromoStickyBar() {
           <div
             role="timer"
             aria-label="Tempo restante da promoção"
-            className="flex items-center gap-1 font-heading text-sm font-extrabold tabular-nums sm:gap-1.5 sm:text-lg md:text-2xl"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap font-heading text-sm font-extrabold tabular-nums sm:gap-1.5 sm:text-lg md:text-2xl"
           >
             {timeLeft.days > 0 && (
               <>
