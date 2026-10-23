@@ -10,6 +10,12 @@ import { ContactSection } from '@/components/landing/contact-section'
 import { SiteFooter } from '@/components/landing/site-footer'
 import { WhatsappFloat } from '@/components/landing/whatsapp-float'
 
+export const metadata = {
+  other: {
+    'facebook-domain-verification': '8uj4pb32urzwx9el5umfv4bxteb2y8',
+  },
+}
+
 export default function Page() {
   return (
     <>
