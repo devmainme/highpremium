@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Archivo, Inter } from 'next/font/google'
+import { CrmQueryTracker } from '@/components/landing/crm-query-tracker'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -93,6 +94,7 @@ fbq('track', 'PageView');`,
         </noscript>
         {/* End Meta Pixel (noscript) */}
         {children}
+        <CrmQueryTracker />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
