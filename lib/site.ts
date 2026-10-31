@@ -1,7 +1,7 @@
 export const site = {
   name: 'High Premium',
   phone: '(55) 22 99213-5394',
-  whatsappUrl: 'https://crm.bravooficinas.com.br/api/public/r/9abed6a9',
+  whatsappUrl: 'https://crm.bravooficinas.com.br/api/public/r/590832f3',
   address: 'R. Poeta Vitorino Carriço, 100 - Jardim Olinda',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=R.+Poeta+Vitorino+Carri%C3%A7o,+100,+Jardim+Olinda',
   mapsEmbed: 'https://www.google.com/maps?q=R.+Poeta+Vitorino+Carri%C3%A7o,+100,+Jardim+Olinda&output=embed',
