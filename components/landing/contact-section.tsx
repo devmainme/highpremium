@@ -3,9 +3,7 @@ import { Highlight, SectionBadge } from './section-badge'
 import { site } from '@/lib/site'
 
 const hours = [
-  { day: 'Segunda a sexta', time: '08:00 às 18:00' },
-  { day: 'Sábado', time: '08:00 às 12:00' },
-  { day: 'Domingo', time: 'Fechado' },
+  { day: 'Segunda a sexta', time: '08:00 às 17:00' },
 ]
 
 export function ContactSection() {
