@@ -74,14 +74,12 @@ const FAIXAS_ANO = [
 const MOTIVOS = [
   'Minha revisão está atrasada',
   'Quero evitar problemas futuros',
-  'Vou viajar com meu carro',
   'Meu carro apresenta problemas',
   'Quero saber o valor da revisão',
 ]
 
 const ULTIMA_REVISAO = [
   'Há menos de 6 meses',
-  'Entre 6 meses e 1 ano',
   'Há mais de 1 ano',
   'Não me lembro',
 ]
