@@ -9,8 +9,6 @@ import { cn } from '@/lib/utils'
 type QuizData = {
   marca: string
   faixaAno: string
-  motivo: string
-  ultimaRevisao: string
   prazo: string
   nome: string
   whatsapp: string
@@ -71,19 +69,6 @@ const FAIXAS_ANO = [
   'Anterior a 2010',
 ]
 
-const MOTIVOS = [
-  'Minha revisão está atrasada',
-  'Quero evitar problemas futuros',
-  'Meu carro apresenta problemas',
-  'Quero saber o valor da revisão',
-]
-
-const ULTIMA_REVISAO = [
-  'Há menos de 6 meses',
-  'Há mais de 1 ano',
-  'Não me lembro',
-]
-
 const PRAZOS = [
   'O mais breve possível',
   'Nesta semana',
@@ -92,21 +77,20 @@ const PRAZOS = [
   'Ainda estou pesquisando',
 ]
 
-const TOTAL_STEPS = 6
+const TOTAL_STEPS = 4 // marca, ano, prazo, captura
 
 // ─── Componente ───────────────────────────────────────────────────────────────
 
 export function RevisaoForm() {
-  const [step, setStep] = useState(0) // 0=não iniciado, 1-5=quiz, 6=captura
+  const [step, setStep] = useState(0) // 0=não iniciado, 1-3=quiz, 4=captura
   const [data, setData] = useState<QuizData>({
-    marca: '', faixaAno: '', motivo: '', ultimaRevisao: '', prazo: '', nome: '', whatsapp: '',
+    marca: '', faixaAno: '', prazo: '', nome: '', whatsapp: '',
   })
   const [errors, setErrors] = useState<Errors>({})
   const [submitting, setSubmitting] = useState(false)
   const startedRef = useRef(false)
   const sectionRef = useRef<HTMLDivElement>(null)
 
-  // Scroll suave ao mudar de etapa
   useEffect(() => {
     if (step > 0) {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -124,11 +108,9 @@ export function RevisaoForm() {
 
   function selectOption(field: keyof QuizData, value: string) {
     setData((prev) => ({ ...prev, [field]: value }))
-    // Avança automaticamente após seleção
     setTimeout(() => {
-      const next = step + 1
       pushGtm('quiz_step_complete', { step, field, value: '[resposta_selecionada]' })
-      setStep(next)
+      setStep((s) => s + 1)
     }, 220)
   }
 
@@ -155,12 +137,10 @@ export function RevisaoForm() {
     if (Object.keys(errs).length > 0) { setErrors(errs); return }
 
     setSubmitting(true)
-
     const utms = getUtms()
 
-    // Dispara Lead ANTES do redirecionamento
     pushPixel('Lead', { content_name: 'quiz-revisao-preventiva', content_category: 'quiz' })
-    pushGtm('quiz_lead_complete', { step: 6 })
+    pushGtm('quiz_lead_complete', { step: TOTAL_STEPS })
 
     const message = [
       'Olá! Vim pelo site da High Premium e gostaria de solicitar um orçamento para revisão do meu veículo.',
@@ -168,8 +148,6 @@ export function RevisaoForm() {
       `Nome: ${data.nome}`,
       `Marca: ${data.marca}`,
       `Faixa de ano: ${data.faixaAno}`,
-      `Motivo da revisão: ${data.motivo}`,
-      `Última revisão: ${data.ultimaRevisao}`,
       `Pretendo realizar o serviço: ${data.prazo}`,
       '',
       'Gostaria de saber mais sobre o orçamento e a disponibilidade para atendimento.',
@@ -185,7 +163,7 @@ export function RevisaoForm() {
 
   const progress = step === 0 ? 0 : Math.round((step / TOTAL_STEPS) * 100)
 
-  // ── Tela inicial (antes de iniciar) ─────────────────────────────────────────
+  // ── Tela inicial ─────────────────────────────────────────────────────────────
   if (step === 0) {
     return (
       <div ref={sectionRef} className="mt-10 flex flex-col items-center gap-6 text-center">
@@ -193,7 +171,7 @@ export function RevisaoForm() {
           <Car className="size-8" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-lg font-semibold text-white">Responda 5 perguntas rápidas</p>
+          <p className="text-lg font-semibold text-white">Responda 3 perguntas rápidas</p>
           <p className="mt-1 text-sm text-white/50">Leva menos de 1 minuto. Sem digitação.</p>
         </div>
         <button
@@ -207,7 +185,6 @@ export function RevisaoForm() {
     )
   }
 
-  // ── Wrapper com barra de progresso e voltar ──────────────────────────────────
   return (
     <div ref={sectionRef} className="mt-10">
       {/* Progresso */}
@@ -228,7 +205,7 @@ export function RevisaoForm() {
         </div>
       </div>
 
-      {/* Botão voltar */}
+      {/* Voltar */}
       {step > 1 && (
         <button
           type="button"
@@ -240,7 +217,7 @@ export function RevisaoForm() {
         </button>
       )}
 
-      {/* ── Etapa 1: Marca ─────────────────────────────────────────────────── */}
+      {/* Etapa 1: Marca */}
       {step === 1 && (
         <QuizStep question="Qual é a marca do seu veículo?">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -256,7 +233,7 @@ export function RevisaoForm() {
         </QuizStep>
       )}
 
-      {/* ── Etapa 2: Faixa de ano ──────────────────────────────────────────── */}
+      {/* Etapa 2: Faixa de ano */}
       {step === 2 && (
         <QuizStep question="Qual é a faixa de ano do seu veículo?">
           <div className="grid gap-3">
@@ -273,42 +250,8 @@ export function RevisaoForm() {
         </QuizStep>
       )}
 
-      {/* ── Etapa 3: Motivo ────────────────────────────────────────────────── */}
+      {/* Etapa 3: Prazo */}
       {step === 3 && (
-        <QuizStep question="O que motivou você a procurar uma revisão?">
-          <div className="grid gap-3">
-            {MOTIVOS.map((motivo) => (
-              <OptionButton
-                key={motivo}
-                label={motivo}
-                selected={data.motivo === motivo}
-                onClick={() => selectOption('motivo', motivo)}
-                wide
-              />
-            ))}
-          </div>
-        </QuizStep>
-      )}
-
-      {/* ── Etapa 4: Última revisão ────────────────────────────────────────── */}
-      {step === 4 && (
-        <QuizStep question="Quando foi sua última revisão?">
-          <div className="grid gap-3">
-            {ULTIMA_REVISAO.map((opt) => (
-              <OptionButton
-                key={opt}
-                label={opt}
-                selected={data.ultimaRevisao === opt}
-                onClick={() => selectOption('ultimaRevisao', opt)}
-                wide
-              />
-            ))}
-          </div>
-        </QuizStep>
-      )}
-
-      {/* ── Etapa 5: Prazo ─────────────────────────────────────────────────── */}
-      {step === 5 && (
         <QuizStep question="Quando pretende realizar o serviço?">
           <div className="grid gap-3">
             {PRAZOS.map((prazo) => (
@@ -324,8 +267,8 @@ export function RevisaoForm() {
         </QuizStep>
       )}
 
-      {/* ── Etapa 6: Captura ───────────────────────────────────────────────── */}
-      {step === 6 && (
+      {/* Etapa 4: Captura */}
+      {step === 4 && (
         <div>
           <div className="mb-6 text-center">
             <div className="mb-3 flex justify-center">
@@ -346,8 +289,6 @@ export function RevisaoForm() {
               {[
                 ['Marca', data.marca],
                 ['Faixa de ano', data.faixaAno],
-                ['Motivo', data.motivo],
-                ['Última revisão', data.ultimaRevisao],
                 ['Quando realizar', data.prazo],
               ].filter(([, v]) => v).map(([label, value]) => (
                 <li key={label} className="flex items-start gap-2 text-white/70">
