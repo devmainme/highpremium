@@ -1,340 +1,477 @@
 'use client'
 
-import { useState } from 'react'
-import { MessageCircle, ChevronRight, ChevronLeft, ExternalLink } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { MessageCircle, ChevronLeft, Check, ExternalLink, Car } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-type FormData = {
-  veiculo: string
-  ano: string
+// ─── Tipos ────────────────────────────────────────────────────────────────────
+
+type QuizData = {
+  marca: string
+  faixaAno: string
   motivo: string
+  ultimaRevisao: string
   prazo: string
   nome: string
   whatsapp: string
 }
 
-type FormErrors = Partial<Record<keyof FormData, string>>
+type Errors = { nome?: string; whatsapp?: string }
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const currentYear = new Date().getFullYear()
-const maxYear = currentYear + 1 // contempla ano-modelo do próximo ano
+
+function recentRange(): string {
+  return `${currentYear - 2} a ${currentYear + 1}`
+}
 
 function applyPhoneMask(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 11)
-  if (digits.length <= 2) return digits.length ? `(${digits}` : ''
-  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`
+  const d = value.replace(/\D/g, '').slice(0, 11)
+  if (d.length <= 2) return d.length ? `(${d}` : ''
+  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
 }
 
-function validateStep1(data: FormData): FormErrors {
-  const errors: FormErrors = {}
-  if (!data.veiculo.trim()) errors.veiculo = 'Informe a marca e modelo do veículo.'
-  const ano = Number(data.ano)
-  if (!data.ano || ano < 1990 || ano > maxYear) errors.ano = `Informe um ano entre 1990 e ${maxYear}.`
-  if (!data.motivo) errors.motivo = 'Selecione o motivo da revisão.'
-  return errors
-}
-
-function validateStep2(data: FormData): FormErrors {
-  const errors: FormErrors = {}
-  if (!data.prazo) errors.prazo = 'Selecione quando pretende realizar o serviço.'
-  if (!data.nome.trim()) errors.nome = 'Informe seu nome.'
-  const digits = data.whatsapp.replace(/\D/g, '')
-  if (digits.length < 10 || digits.length > 11) errors.whatsapp = 'Informe um WhatsApp válido com DDD.'
-  return errors
-}
-
-function pushPixelEvent(eventName: string, params?: Record<string, unknown>) {
+function pushPixel(event: string, params?: Record<string, unknown>) {
   if (typeof window !== 'undefined' && (window as unknown as Record<string, unknown>).fbq) {
-    ;(window as unknown as Record<string, (...args: unknown[]) => void>).fbq('track', eventName, params)
+    ;(window as unknown as Record<string, (...a: unknown[]) => void>).fbq('track', event, params)
   }
 }
+
+function pushGtm(event: string, params?: Record<string, unknown>) {
+  if (typeof window !== 'undefined') {
+    const dl = ((window as unknown as Record<string, unknown>).dataLayer ??= []) as unknown[]
+    ;(dl as Array<Record<string, unknown>>).push({ event, ...params })
+  }
+}
+
+function getUtms(): Record<string, string> {
+  if (typeof window === 'undefined') return {}
+  const p = new URLSearchParams(window.location.search)
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid']
+  const result: Record<string, string> = {}
+  keys.forEach((k) => { const v = p.get(k); if (v) result[k] = v })
+  return result
+}
+
+// ─── Configuração das etapas ──────────────────────────────────────────────────
+
+const MARCAS = [
+  'Chevrolet', 'Volkswagen', 'Fiat', 'Toyota', 'Honda',
+  'Hyundai', 'Jeep', 'Ford', 'Renault', 'Nissan',
+  'BMW', 'Mercedes-Benz', 'Audi', 'Outra marca',
+]
+
+const FAIXAS_ANO = [
+  recentRange(),
+  `${currentYear - 6} a ${currentYear - 3}`,
+  '2015 a 2019',
+  '2010 a 2014',
+  'Anterior a 2010',
+]
+
+const MOTIVOS = [
+  'Minha revisão está atrasada',
+  'Quero evitar problemas futuros',
+  'Vou viajar com meu carro',
+  'Meu carro apresenta problemas',
+  'Quero saber o valor da revisão',
+]
+
+const ULTIMA_REVISAO = [
+  'Há menos de 6 meses',
+  'Entre 6 meses e 1 ano',
+  'Há mais de 1 ano',
+  'Não me lembro',
+]
+
+const PRAZOS = [
+  'O mais breve possível',
+  'Nesta semana',
+  'Nos próximos 15 dias',
+  'Nos próximos 30 dias',
+  'Ainda estou pesquisando',
+]
+
+const TOTAL_STEPS = 6
+
+// ─── Componente ───────────────────────────────────────────────────────────────
 
 export function RevisaoForm() {
-  const [step, setStep] = useState<1 | 2>(1)
-  const [form, setForm] = useState<FormData>({
-    veiculo: '',
-    ano: '',
-    motivo: '',
-    prazo: '',
-    nome: '',
-    whatsapp: '',
+  const [step, setStep] = useState(0) // 0=não iniciado, 1-5=quiz, 6=captura
+  const [data, setData] = useState<QuizData>({
+    marca: '', faixaAno: '', motivo: '', ultimaRevisao: '', prazo: '', nome: '', whatsapp: '',
   })
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [formStarted, setFormStarted] = useState(false)
+  const [errors, setErrors] = useState<Errors>({})
+  const [submitting, setSubmitting] = useState(false)
+  const startedRef = useRef(false)
+  const sectionRef = useRef<HTMLDivElement>(null)
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
-    const { name, value } = e.target
-    if (!formStarted) {
-      setFormStarted(true)
-      pushPixelEvent('FormStart')
+  // Scroll suave ao mudar de etapa
+  useEffect(() => {
+    if (step > 0) {
+      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-    if (name === 'whatsapp') {
-      setForm((prev) => ({ ...prev, whatsapp: applyPhoneMask(value) }))
-    } else {
-      setForm((prev) => ({ ...prev, [name]: value }))
-    }
-    if (errors[name as keyof FormData]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }))
-    }
-  }
+  }, [step])
 
-  function handleNext(e: React.FormEvent) {
-    e.preventDefault()
-    const errs = validateStep1(form)
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs)
-      return
+  function startQuiz() {
+    if (!startedRef.current) {
+      startedRef.current = true
+      pushPixel('ViewContent', { content_name: 'quiz-revisao' })
+      pushGtm('quiz_start')
     }
-    setErrors({})
-    setStep(2)
-    window.scrollTo({ top: document.getElementById('formulario')?.offsetTop ?? 0, behavior: 'smooth' })
-  }
-
-  function handleBack() {
     setStep(1)
-    setErrors({})
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const errs = validateStep2(form)
-    if (Object.keys(errs).length > 0) {
-      setErrors(errs)
-      return
-    }
+  function selectOption(field: keyof QuizData, value: string) {
+    setData((prev) => ({ ...prev, [field]: value }))
+    // Avança automaticamente após seleção
+    setTimeout(() => {
+      const next = step + 1
+      pushGtm('quiz_step_complete', { step, field, value: '[resposta_selecionada]' })
+      setStep(next)
+    }, 220)
+  }
 
-    // Evento Lead — disparado antes de abrir o WhatsApp
-    pushPixelEvent('Lead', {
-      content_name: 'revisao-preventiva',
-      content_category: 'formulario-qualificacao',
-    })
+  function goBack() {
+    if (step > 1) setStep((s) => s - 1)
+  }
+
+  function handleContactChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, value } = e.target
+    if (name === 'whatsapp') {
+      setData((prev) => ({ ...prev, whatsapp: applyPhoneMask(value) }))
+    } else {
+      setData((prev) => ({ ...prev, [name]: value }))
+    }
+    if (errors[name as keyof Errors]) setErrors((prev) => ({ ...prev, [name]: undefined }))
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const errs: Errors = {}
+    if (!data.nome.trim()) errs.nome = 'Informe seu nome.'
+    const digits = data.whatsapp.replace(/\D/g, '')
+    if (digits.length < 10 || digits.length > 11) errs.whatsapp = 'Informe um WhatsApp válido com DDD.'
+    if (Object.keys(errs).length > 0) { setErrors(errs); return }
+
+    setSubmitting(true)
+
+    const utms = getUtms()
+
+    // Dispara Lead ANTES do redirecionamento
+    pushPixel('Lead', { content_name: 'quiz-revisao-preventiva', content_category: 'quiz' })
+    pushGtm('quiz_lead_complete', { step: 6 })
 
     const message = [
       'Olá! Vim pelo site da High Premium e gostaria de solicitar um orçamento para revisão do meu veículo.',
       '',
-      `Nome: ${form.nome}`,
-      `Veículo: ${form.veiculo}`,
-      `Ano: ${form.ano}`,
-      `Motivo da revisão: ${form.motivo}`,
-      `Pretendo realizar o serviço: ${form.prazo}`,
+      `Nome: ${data.nome}`,
+      `Marca: ${data.marca}`,
+      `Faixa de ano: ${data.faixaAno}`,
+      `Motivo da revisão: ${data.motivo}`,
+      `Última revisão: ${data.ultimaRevisao}`,
+      `Pretendo realizar o serviço: ${data.prazo}`,
       '',
       'Gostaria de saber mais sobre o orçamento e a disponibilidade para atendimento.',
-    ].join('\n')
+      utms.utm_campaign ? `\n(Origem: ${utms.utm_source ?? ''} / ${utms.utm_campaign})` : '',
+    ].filter(Boolean).join('\n')
 
-    // Evento WhatsAppClick — secundário, disparado no redirecionamento
-    pushPixelEvent('WhatsAppClick')
+    pushPixel('WhatsAppClick')
+    pushGtm('whatsapp_click', { source: 'quiz-formulario' })
 
     window.open(`https://wa.me/5522992135394?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+    setSubmitting(false)
   }
 
-  const inputClass =
-    'rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand/60 w-full'
-  const selectClass =
-    'rounded-xl border border-white/10 bg-ink px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand/60 w-full'
-  const errorClass = 'text-xs text-red-400 mt-1'
-  const labelClass = 'text-sm font-semibold text-white/80 mb-1.5 block'
+  const progress = step === 0 ? 0 : Math.round((step / TOTAL_STEPS) * 100)
 
-  return (
-    <div className="mt-10">
-      {/* Indicador de progresso */}
-      <div className="mb-8 flex items-center gap-3">
-        <div className="flex flex-1 items-center gap-2">
-          <span
-            className={cn(
-              'flex size-7 items-center justify-center rounded-full text-xs font-bold',
-              step === 1 ? 'bg-brand text-ink' : 'bg-brand/20 text-brand',
-            )}
-          >
-            1
-          </span>
-          <span className={cn('text-sm font-semibold', step === 1 ? 'text-white' : 'text-white/40')}>
-            Seu veículo
-          </span>
+  // ── Tela inicial (antes de iniciar) ─────────────────────────────────────────
+  if (step === 0) {
+    return (
+      <div ref={sectionRef} className="mt-10 flex flex-col items-center gap-6 text-center">
+        <div className="flex size-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+          <Car className="size-8" aria-hidden="true" />
         </div>
-        <div className="h-px flex-1 bg-white/10" />
-        <div className="flex flex-1 items-center gap-2">
-          <span
-            className={cn(
-              'flex size-7 items-center justify-center rounded-full text-xs font-bold',
-              step === 2 ? 'bg-brand text-ink' : 'bg-white/10 text-white/40',
-            )}
-          >
-            2
-          </span>
-          <span className={cn('text-sm font-semibold', step === 2 ? 'text-white' : 'text-white/40')}>
-            Seus dados
-          </span>
+        <div>
+          <p className="text-lg font-semibold text-white">Responda 5 perguntas rápidas</p>
+          <p className="mt-1 text-sm text-white/50">Leva menos de 1 minuto. Sem digitação.</p>
+        </div>
+        <button
+          type="button"
+          onClick={startQuiz}
+          className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold uppercase tracking-wide text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
+        >
+          Iniciar avaliação
+        </button>
+      </div>
+    )
+  }
+
+  // ── Wrapper com barra de progresso e voltar ──────────────────────────────────
+  return (
+    <div ref={sectionRef} className="mt-10">
+      {/* Progresso */}
+      <div className="mb-6">
+        <div className="mb-2 flex items-center justify-between text-xs text-white/40">
+          <span>Etapa {step} de {TOTAL_STEPS}</span>
+          <span>{progress}% concluído</span>
+        </div>
+        <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            className="h-full rounded-full bg-brand transition-all duration-300"
+            style={{ width: `${progress}%` }}
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          />
         </div>
       </div>
 
-      {step === 1 && (
-        <form onSubmit={handleNext} noValidate className="grid gap-5">
-          <div>
-            <label htmlFor="veiculo" className={labelClass}>
-              Marca e modelo do veículo <span className="text-brand">*</span>
-            </label>
-            <input
-              id="veiculo"
-              name="veiculo"
-              type="text"
-              placeholder="Ex: Chevrolet Onix"
-              value={form.veiculo}
-              onChange={handleChange}
-              className={inputClass}
-            />
-            {errors.veiculo && <p className={errorClass}>{errors.veiculo}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="ano" className={labelClass}>
-              Ano do veículo <span className="text-brand">*</span>
-            </label>
-            <input
-              id="ano"
-              name="ano"
-              type="number"
-              inputMode="numeric"
-              min={1990}
-              max={maxYear}
-              placeholder={`Ex: ${currentYear}`}
-              value={form.ano}
-              onChange={handleChange}
-              className={inputClass}
-            />
-            {errors.ano && <p className={errorClass}>{errors.ano}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="motivo" className={labelClass}>
-              Qual é o motivo da sua revisão? <span className="text-brand">*</span>
-            </label>
-            <select
-              id="motivo"
-              name="motivo"
-              value={form.motivo}
-              onChange={handleChange}
-              className={selectClass}
-            >
-              <option value="" disabled>
-                Selecione uma opção
-              </option>
-              <option value="Minha revisão está atrasada">Minha revisão está atrasada</option>
-              <option value="Quero realizar uma manutenção preventiva">Quero realizar uma manutenção preventiva</option>
-              <option value="Vou viajar e preciso revisar meu carro">Vou viajar e preciso revisar meu carro</option>
-              <option value="Meu veículo está apresentando problemas">Meu veículo está apresentando problemas</option>
-              <option value="Gostaria de receber um orçamento">Gostaria de receber um orçamento</option>
-            </select>
-            {errors.motivo && <p className={errorClass}>{errors.motivo}</p>}
-          </div>
-
-          <button
-            type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold uppercase tracking-wide text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
-          >
-            Continuar
-            <ChevronRight className="size-5" aria-hidden="true" />
-          </button>
-        </form>
+      {/* Botão voltar */}
+      {step > 1 && (
+        <button
+          type="button"
+          onClick={goBack}
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-white/40 transition-colors hover:text-white/70"
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+          Voltar
+        </button>
       )}
 
+      {/* ── Etapa 1: Marca ─────────────────────────────────────────────────── */}
+      {step === 1 && (
+        <QuizStep question="Qual é a marca do seu veículo?">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {MARCAS.map((marca) => (
+              <OptionButton
+                key={marca}
+                label={marca}
+                selected={data.marca === marca}
+                onClick={() => selectOption('marca', marca)}
+              />
+            ))}
+          </div>
+        </QuizStep>
+      )}
+
+      {/* ── Etapa 2: Faixa de ano ──────────────────────────────────────────── */}
       {step === 2 && (
-        <form onSubmit={handleSubmit} noValidate className="grid gap-5">
-          <div>
-            <label htmlFor="prazo" className={labelClass}>
-              Quando pretende realizar o serviço? <span className="text-brand">*</span>
-            </label>
-            <select
-              id="prazo"
-              name="prazo"
-              value={form.prazo}
-              onChange={handleChange}
-              className={selectClass}
-            >
-              <option value="" disabled>
-                Selecione uma opção
-              </option>
-              <option value="O mais breve possível">O mais breve possível</option>
-              <option value="Nesta semana">Nesta semana</option>
-              <option value="Nos próximos 15 dias">Nos próximos 15 dias</option>
-              <option value="Nos próximos 30 dias">Nos próximos 30 dias</option>
-              <option value="Ainda estou pesquisando">Ainda estou pesquisando</option>
-            </select>
-            {errors.prazo && <p className={errorClass}>{errors.prazo}</p>}
+        <QuizStep question="Qual é a faixa de ano do seu veículo?">
+          <div className="grid gap-3">
+            {FAIXAS_ANO.map((faixa) => (
+              <OptionButton
+                key={faixa}
+                label={faixa}
+                selected={data.faixaAno === faixa}
+                onClick={() => selectOption('faixaAno', faixa)}
+                wide
+              />
+            ))}
+          </div>
+        </QuizStep>
+      )}
+
+      {/* ── Etapa 3: Motivo ────────────────────────────────────────────────── */}
+      {step === 3 && (
+        <QuizStep question="O que motivou você a procurar uma revisão?">
+          <div className="grid gap-3">
+            {MOTIVOS.map((motivo) => (
+              <OptionButton
+                key={motivo}
+                label={motivo}
+                selected={data.motivo === motivo}
+                onClick={() => selectOption('motivo', motivo)}
+                wide
+              />
+            ))}
+          </div>
+        </QuizStep>
+      )}
+
+      {/* ── Etapa 4: Última revisão ────────────────────────────────────────── */}
+      {step === 4 && (
+        <QuizStep question="Quando foi sua última revisão?">
+          <div className="grid gap-3">
+            {ULTIMA_REVISAO.map((opt) => (
+              <OptionButton
+                key={opt}
+                label={opt}
+                selected={data.ultimaRevisao === opt}
+                onClick={() => selectOption('ultimaRevisao', opt)}
+                wide
+              />
+            ))}
+          </div>
+        </QuizStep>
+      )}
+
+      {/* ── Etapa 5: Prazo ─────────────────────────────────────────────────── */}
+      {step === 5 && (
+        <QuizStep question="Quando pretende realizar o serviço?">
+          <div className="grid gap-3">
+            {PRAZOS.map((prazo) => (
+              <OptionButton
+                key={prazo}
+                label={prazo}
+                selected={data.prazo === prazo}
+                onClick={() => selectOption('prazo', prazo)}
+                wide
+              />
+            ))}
+          </div>
+        </QuizStep>
+      )}
+
+      {/* ── Etapa 6: Captura ───────────────────────────────────────────────── */}
+      {step === 6 && (
+        <div>
+          <div className="mb-6 text-center">
+            <div className="mb-3 flex justify-center">
+              <span className="flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+                <Check className="size-6" aria-hidden="true" />
+              </span>
+            </div>
+            <h3 className="text-xl font-bold text-white">Tudo pronto para solicitar sua revisão!</h3>
+            <p className="mt-2 text-sm text-white/50">
+              Nossa equipe atenderá você com base nas informações fornecidas.
+            </p>
           </div>
 
-          <div>
-            <label htmlFor="nome" className={labelClass}>
-              Nome <span className="text-brand">*</span>
-            </label>
-            <input
-              id="nome"
-              name="nome"
-              type="text"
-              autoComplete="name"
-              placeholder="Seu nome completo"
-              value={form.nome}
-              onChange={handleChange}
-              className={inputClass}
-            />
-            {errors.nome && <p className={errorClass}>{errors.nome}</p>}
+          {/* Resumo */}
+          <div className="mb-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand/70">Suas respostas</p>
+            <ul className="grid gap-2">
+              {[
+                ['Marca', data.marca],
+                ['Faixa de ano', data.faixaAno],
+                ['Motivo', data.motivo],
+                ['Última revisão', data.ultimaRevisao],
+                ['Quando realizar', data.prazo],
+              ].filter(([, v]) => v).map(([label, value]) => (
+                <li key={label} className="flex items-start gap-2 text-white/70">
+                  <Check className="mt-0.5 size-3.5 shrink-0 text-brand" aria-hidden="true" />
+                  <span><span className="text-white/40">{label}:</span> {value}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div>
-            <label htmlFor="whatsapp" className={labelClass}>
-              WhatsApp com DDD <span className="text-brand">*</span>
-            </label>
-            <input
-              id="whatsapp"
-              name="whatsapp"
-              type="tel"
-              autoComplete="tel"
-              placeholder="(22) 99999-9999"
-              value={form.whatsapp}
-              onChange={handleChange}
-              className={inputClass}
-            />
-            {errors.whatsapp && <p className={errorClass}>{errors.whatsapp}</p>}
-          </div>
+          <form onSubmit={handleSubmit} noValidate className="grid gap-4">
+            <div>
+              <label htmlFor="nome" className="mb-1.5 block text-sm font-semibold text-white/80">
+                Nome <span className="text-brand">*</span>
+              </label>
+              <input
+                id="nome"
+                name="nome"
+                type="text"
+                autoComplete="name"
+                placeholder="Seu nome completo"
+                value={data.nome}
+                onChange={handleContactChange}
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand/60"
+              />
+              {errors.nome && <p className="mt-1 text-xs text-red-400">{errors.nome}</p>}
+            </div>
 
-          <div className="flex flex-col gap-3">
+            <div>
+              <label htmlFor="whatsapp" className="mb-1.5 block text-sm font-semibold text-white/80">
+                WhatsApp com DDD <span className="text-brand">*</span>
+              </label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder="(22) 99999-9999"
+                value={data.whatsapp}
+                onChange={handleContactChange}
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-brand/60"
+              />
+              {errors.whatsapp && <p className="mt-1 text-xs text-red-400">{errors.whatsapp}</p>}
+            </div>
+
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold uppercase tracking-wide text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
+              disabled={submitting}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-7 py-4 text-base font-bold uppercase tracking-wide text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 disabled:opacity-70"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
-              SOLICITAR ORÇAMENTO PELO WHATSAPP
+              {submitting ? 'Aguarde...' : 'SOLICITAR MEU ORÇAMENTO'}
             </button>
 
-            <button
-              type="button"
-              onClick={handleBack}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 px-7 py-3 text-sm font-semibold text-white/60 transition-colors hover:border-white/20 hover:text-white/80"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-              Voltar
-            </button>
-          </div>
-
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-white/40">
-            <p>
-              Seus dados serão utilizados exclusivamente para atendimento da sua solicitação de orçamento. Não
-              compartilhamos suas informações com terceiros.{' '}
-              <a
-                href="/politica-de-privacidade"
-                className="inline-flex items-center gap-1 text-brand/70 underline underline-offset-2 hover:text-brand"
-              >
-                Política de privacidade
-                <ExternalLink className="size-2.5" aria-hidden="true" />
-              </a>
-              .
-            </p>
-            <p className="mt-2">
-              Após o envio, nossa equipe entrará em contato via WhatsApp no horário de atendimento (seg–sex, 08:00 às
-              17:00).
-            </p>
-          </div>
-        </form>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-white/40">
+              <p>
+                Seus dados serão utilizados exclusivamente para atendimento da sua solicitação. Não compartilhamos
+                informações com terceiros.{' '}
+                <a
+                  href="/politica-de-privacidade"
+                  className="inline-flex items-center gap-1 text-brand/70 underline underline-offset-2 hover:text-brand"
+                >
+                  Política de privacidade
+                  <ExternalLink className="size-2.5" aria-hidden="true" />
+                </a>
+                .
+              </p>
+              <p className="mt-2">
+                Nossa equipe entrará em contato via WhatsApp no horário de atendimento (seg–sex, 08:00 às 17:00).
+              </p>
+            </div>
+          </form>
+        </div>
       )}
     </div>
+  )
+}
+
+// ─── Sub-componentes ──────────────────────────────────────────────────────────
+
+function QuizStep({ question, children }: { question: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="mb-6 text-xl font-bold leading-snug text-white md:text-2xl">{question}</p>
+      {children}
+    </div>
+  )
+}
+
+function OptionButton({
+  label,
+  selected,
+  onClick,
+  wide = false,
+}: {
+  label: string
+  selected: boolean
+  onClick: () => void
+  wide?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        'flex items-center gap-3 rounded-2xl border px-5 py-4 text-left text-sm font-semibold transition-all duration-150',
+        wide ? 'w-full' : '',
+        selected
+          ? 'border-brand bg-brand/10 text-white ring-1 ring-brand'
+          : 'border-white/10 bg-white/[0.03] text-white/80 hover:border-white/20 hover:bg-white/[0.06]',
+      )}
+    >
+      <span
+        className={cn(
+          'flex size-5 shrink-0 items-center justify-center rounded-full border',
+          selected ? 'border-brand bg-brand text-ink' : 'border-white/20',
+        )}
+      >
+        {selected && <Check className="size-3" aria-hidden="true" />}
+      </span>
+      {label}
+    </button>
   )
 }
