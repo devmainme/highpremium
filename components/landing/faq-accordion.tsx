@@ -63,9 +63,16 @@ export function FaqAccordion() {
               aria-hidden="true"
             />
           </button>
-          {open === i && (
-            <p className="px-6 pb-5 leading-relaxed text-white/60">{faq.answer}</p>
-          )}
+          <div
+            className={cn(
+              'grid transition-all duration-200 ease-in-out',
+              open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+            )}
+          >
+            <div className="overflow-hidden">
+              <p className="px-6 pb-5 leading-relaxed text-white/60">{faq.answer}</p>
+            </div>
+          </div>
         </li>
       ))}
     </ul>
