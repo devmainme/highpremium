@@ -17,11 +17,6 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
       'Recomendamos agendar antes de vir. Assim reservamos o box e o técnico para o seu veículo, garantindo um atendimento sem espera e com atenção total ao seu carro.',
   },
   {
-    question: 'Posso enviar uma foto do amassado pelo WhatsApp?',
-    answer:
-      'Sim! Para serviços de amassado expresso e retoque, você pode enviar fotos pelo WhatsApp para uma avaliação prévia. Nossa equipe analisará o estado do veículo e orientará sobre o serviço mais adequado.',
-  },
-  {
     question: 'Vocês realizam troca de óleo de câmbio automático?',
     answer:
       'Sim. Realizamos troca de óleo para câmbios automáticos, manuais e CVT, utilizando fluidos especificados pelo fabricante para cada tipo de transmissão.',
