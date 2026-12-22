@@ -7,32 +7,82 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' })
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://highpremium.com.br'
+
 export const metadata: Metadata = {
-  title: 'High Premium | Manutenção preventiva padrão concessionária',
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: 'High Premium | Centro Automotivo em Cabo Frio – Manutenção e Estética',
+    template: '%s | High Premium – Cabo Frio',
+  },
   description:
-    'High Premium - Oficina mecânica com padrão concessionária: produtos originais, oficina limpa e organizada e atendimento transparente. Agende pelo WhatsApp.',
-  generator: 'v0.app',
+    'High Premium em Cabo Frio: revisão preventiva, troca de óleo de câmbio, retoque, amassado expresso e revisão elétrica. Atendimento especializado, orçamento pelo WhatsApp.',
+  keywords: [
+    'oficina mecânica Cabo Frio',
+    'revisão preventiva Cabo Frio',
+    'troca óleo câmbio Cabo Frio',
+    'retoque automotivo Cabo Frio',
+    'suspensão Cabo Frio',
+    'diagnóstico elétrico Cabo Frio',
+    'High Premium centro automotivo',
+  ],
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    url: BASE_URL,
+    siteName: 'High Premium Centro Automotivo',
+    title: 'High Premium | Centro Automotivo em Cabo Frio',
+    description:
+      'Manutenção, diagnóstico e estética automotiva com atendimento especializado em Cabo Frio - RJ. Solicite seu orçamento pelo WhatsApp.',
+    images: [{ url: '/logo-highpremium.jpg', width: 400, height: 400, alt: 'High Premium Centro Automotivo' }],
+  },
   icons: {
     icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: '/apple-icon.png',
   },
+  robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#15171b',
+  themeColor: '#080808',
+}
+
+const schemaOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: 'High Premium Centro Automotivo',
+  description:
+    'Oficina automotiva especializada em revisão preventiva, troca de óleo de câmbio, retoque expresso, amassado expresso e revisão elétrica em Cabo Frio - RJ.',
+  url: BASE_URL,
+  telephone: '+552299213-5394',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'R. Poeta Vitorino Carriço, 100',
+    addressLocality: 'Cabo Frio',
+    addressRegion: 'RJ',
+    addressCountry: 'BR',
+    postalCode: '28905-000',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -22.8905,
+    longitude: -42.0187,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+  ],
+  priceRange: '$$',
+  image: `${BASE_URL}/logo-highpremium.jpg`,
+  sameAs: ['https://www.google.com/maps'],
 }
 
 export default function RootLayout({
@@ -70,6 +120,11 @@ fbq('track', 'PageView');`,
           }}
         />
         {/* End Meta Pixel Code */}
+        {/* Schema.org AutoRepair */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+        />
       </head>
       <body className="antialiased">
         {/* Google Tag Manager (noscript) */}

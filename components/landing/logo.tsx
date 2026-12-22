@@ -1,12 +1,17 @@
-import { Cog } from 'lucide-react'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
   return (
-    <a href="#inicio" className={cn('flex items-center gap-2', className)} aria-label="High Premium - início">
-      <span className="flex size-9 items-center justify-center rounded-full bg-ink text-brand">
-        <Cog className="size-5" aria-hidden="true" />
-      </span>
+    <a href="/" className={cn('flex items-center gap-2', className)} aria-label="High Premium - início">
+      <Image
+        src="/logo-highpremium.jpg"
+        alt="High Premium Centro Automotivo"
+        width={44}
+        height={44}
+        className="rounded-md object-contain"
+        priority
+      />
       <span className="flex flex-col leading-none">
         <span
           className={cn(

@@ -32,10 +32,11 @@ export function SiteHeader() {
               href={site.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink shadow-lg shadow-brand/30 transition-transform hover:-translate-y-0.5"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              Agendar
+              <span className="hidden sm:inline">Solicitar orçamento</span>
+              <span className="sm:hidden">WhatsApp</span>
             </a>
             <button
               type="button"
@@ -63,6 +64,15 @@ export function SiteHeader() {
                   </a>
                 </li>
               ))}
+              <li className="mt-2 border-t border-black/5 pt-2">
+                <a
+                  href={`tel:${site.phone.replace(/\D/g, '')}`}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink/80 hover:bg-brand-soft"
+                >
+                  📞 {site.phone}
+                </a>
+              </li>
             </ul>
           </nav>
         )}

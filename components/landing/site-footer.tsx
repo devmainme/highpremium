@@ -3,12 +3,13 @@ import { Logo } from './logo'
 import { navLinks, site } from '@/lib/site'
 
 const services = [
-  'Funilaria e Pintura',
-  'Câmbio Automático e Embreagem',
-  'Troca de Óleo e Filtros',
-  'Injeção Eletrônica',
-  'Suspensão e Direção',
-  'Freios',
+  { href: '/revisao-preventiva', label: 'Revisão Preventiva' },
+  { href: '/troca-oleo-cambio', label: 'Troca de Óleo de Câmbio' },
+  { href: '/retoque-expresso', label: 'Retoque Expresso' },
+  { href: '/suspensao-automotiva', label: 'Suspensão Automotiva' },
+  { href: '/amassado-expresso', label: 'Amassado Expresso' },
+  { href: '/revisao-eletrica', label: 'Revisão Elétrica' },
+  { href: '/funilaria-pintura', label: 'Funilaria e Pintura' },
 ]
 
 const socials = [
@@ -59,8 +60,10 @@ export function SiteFooter() {
           <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand">Serviços</h2>
           <ul className="mt-5 flex flex-col gap-3">
             {services.map((s) => (
-              <li key={s} className="text-white/70">
-                {s}
+              <li key={s.href}>
+                <a href={s.href} className="text-white/70 transition-colors hover:text-white">
+                  {s.label}
+                </a>
               </li>
             ))}
           </ul>

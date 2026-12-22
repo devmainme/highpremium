@@ -7,38 +7,54 @@ import { site } from '@/lib/site'
 
 const faqs: { question: string; answer: React.ReactNode }[] = [
   {
-    question: 'Quanto custa uma revisão preventiva?',
+    question: 'Como faço para solicitar um orçamento?',
     answer:
-      'O orçamento depende do modelo, ano e das necessidades do veículo. Nossa equipe poderá orientar você de forma personalizada.',
+      'É simples: clique em qualquer botão de WhatsApp no site e informe o serviço desejado e os dados do veículo. Nossa equipe responde rapidamente e orienta sobre os próximos passos.',
   },
   {
-    question: 'Preciso agendar o atendimento?',
+    question: 'Preciso agendar previamente?',
     answer:
-      'Recomendamos entrar em contato com nossa equipe para consultar a disponibilidade e organizar seu atendimento.',
+      'Recomendamos agendar antes de vir. Assim reservamos o box e o técnico para o seu veículo, garantindo um atendimento sem espera e com atenção total ao seu carro.',
   },
   {
-    question: 'A revisão inclui troca de peças?',
+    question: 'Posso enviar uma foto do amassado pelo WhatsApp?',
     answer:
-      'Os serviços e componentes necessários dependem da avaliação do veículo e das condições apresentadas no orçamento.',
+      'Sim! Para serviços de amassado expresso e retoque, você pode enviar fotos pelo WhatsApp para uma avaliação prévia. Nossa equipe analisará o estado do veículo e orientará sobre o serviço mais adequado.',
   },
   {
-    question: 'Quais são as formas de pagamento?',
-    answer: 'Aceitamos diversas formas de pagamento. Entre em contato para saber as condições disponíveis.',
+    question: 'Vocês realizam troca de óleo de câmbio automático?',
+    answer:
+      'Sim. Realizamos troca de óleo para câmbios automáticos, manuais e CVT, utilizando fluidos especificados pelo fabricante para cada tipo de transmissão.',
+  },
+  {
+    question: 'Como saber se meu carro precisa de uma revisão?',
+    answer:
+      'Recomendamos revisões a cada 10.000 km ou anualmente, o que ocorrer primeiro. Outros sinais: barulhos novos, aumento no consumo de combustível, luz acesa no painel ou sensação de que algo está diferente na dirigibilidade.',
+  },
+  {
+    question: 'Quais são os sinais de problemas na suspensão?',
+    answer:
+      'Sinais comuns incluem: barulho ao passar por buracos ou lombadas, carro puxando para um lado, volante fora de centro, desgaste irregular dos pneus e sensação de instabilidade em curvas.',
+  },
+  {
+    question: 'Vocês realizam diagnóstico elétrico?',
+    answer:
+      'Sim. Realizamos diagnóstico eletrônico para identificar falhas no sistema elétrico, como luz acesa no painel, dificuldade na partida e problemas em sensores e módulos.',
   },
   {
     question: 'Onde fica a High Premium?',
     answer: (
       <>
-        {site.address}.{' '}
+        Estamos localizados na {site.address}.{' '}
         <a
           href={site.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="text-brand underline underline-offset-2 hover:text-brand/80"
         >
-          Ver no mapa
+          Ver no Google Maps
         </a>
-        .
+        . Atendemos Cabo Frio, Búzios e região.
       </>
     ),
   },

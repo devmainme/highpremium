@@ -40,7 +40,7 @@ const items = [
 
 export function DifferentialsSection() {
   return (
-    <section id="diferenciais" className="bg-grid-light py-24 md:py-32">
+    <section id="sobre" className="bg-grid-light py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <SectionBadge tone="light">Por que a High Premium</SectionBadge>
