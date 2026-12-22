@@ -1,4 +1,4 @@
-import { ArrowUpRight, Wrench, Droplets, Brush, CircleGauge, Hammer, Zap } from 'lucide-react'
+import { ArrowUpRight, Wrench, Droplets, Brush, CircleGauge, Zap } from 'lucide-react'
 import { Highlight, SectionBadge } from './section-badge'
 import { site } from '@/lib/site'
 
@@ -21,11 +21,11 @@ const services = [
   },
   {
     icon: Brush,
-    slug: 'retoque-expresso',
-    headline: 'Riscos e arranhões no seu carro?',
+    slug: 'funilaria-pintura',
+    headline: 'Amassado, risco ou pintura desgastada?',
     description:
-      'Recupere a aparência do veículo com serviços especializados de retoque automotivo.',
-    cta: 'Solicitar avaliação por foto',
+      'Funilaria e pintura com acabamento profissional. Reparos de lataria, troca de peças danificadas e pintura total ou parcial.',
+    cta: 'Solicitar orçamento de funilaria',
   },
   {
     icon: CircleGauge,
@@ -34,14 +34,6 @@ const services = [
     description:
       'Identifique possíveis problemas na suspensão e recupere o conforto e a segurança ao dirigir.',
     cta: 'Agendar avaliação',
-  },
-  {
-    icon: Hammer,
-    slug: 'amassado-expresso',
-    headline: 'Recupere a estética do seu veículo.',
-    description:
-      'Serviço especializado para avaliação e reparação de pequenos amassados automotivos.',
-    cta: 'Enviar foto do amassado',
   },
   {
     icon: Zap,

@@ -4,7 +4,6 @@ import { Hero } from '@/components/landing/hero'
 import { DifferentialsBar } from '@/components/landing/differentials-bar'
 import { ServicesMarquee } from '@/components/landing/services-marquee'
 import { ServicesSection } from '@/components/landing/services-section'
-import { BeforeAfterSection } from '@/components/landing/before-after'
 import { StepsSection } from '@/components/landing/steps-section'
 import { DifferentialsSection } from '@/components/landing/differentials-section'
 import { StructureSection } from '@/components/landing/structure-section'
@@ -30,7 +29,6 @@ export default function Page() {
         <DifferentialsBar />
         <ServicesMarquee />
         <ServicesSection />
-        <BeforeAfterSection />
         <StepsSection />
         <DifferentialsSection />
         <StructureSection />

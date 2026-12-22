@@ -47,7 +47,7 @@ export function Hero() {
             href={site.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 animate-pulse-button"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             Solicitar orçamento pelo WhatsApp

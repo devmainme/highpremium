@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: '%s | High Premium – Cabo Frio',
   },
   description:
-    'High Premium em Cabo Frio: revisão preventiva, troca de óleo de câmbio, retoque, amassado expresso e revisão elétrica. Atendimento especializado, orçamento pelo WhatsApp.',
+    'High Premium em Cabo Frio: revisão preventiva, troca de óleo de câmbio, funilaria e pintura, suspensão e revisão elétrica. Atendimento especializado, orçamento pelo WhatsApp.',
   keywords: [
     'oficina mecânica Cabo Frio',
     'revisão preventiva Cabo Frio',
@@ -56,7 +56,7 @@ const schemaOrg = {
   '@type': 'AutoRepair',
   name: 'High Premium Centro Automotivo',
   description:
-    'Oficina automotiva especializada em revisão preventiva, troca de óleo de câmbio, retoque expresso, amassado expresso e revisão elétrica em Cabo Frio - RJ.',
+    'Oficina automotiva especializada em revisão preventiva, troca de óleo de câmbio, funilaria e pintura, suspensão automotiva e revisão elétrica em Cabo Frio - RJ.',
   url: BASE_URL,
   telephone: '+552299213-5394',
   address: {

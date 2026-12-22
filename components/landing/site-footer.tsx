@@ -5,11 +5,9 @@ import { navLinks, site } from '@/lib/site'
 const services = [
   { href: '/revisao-preventiva', label: 'Revisão Preventiva' },
   { href: '/troca-oleo-cambio', label: 'Troca de Óleo de Câmbio' },
-  { href: '/retoque-expresso', label: 'Retoque Expresso' },
-  { href: '/suspensao-automotiva', label: 'Suspensão Automotiva' },
-  { href: '/amassado-expresso', label: 'Amassado Expresso' },
-  { href: '/revisao-eletrica', label: 'Revisão Elétrica' },
   { href: '/funilaria-pintura', label: 'Funilaria e Pintura' },
+  { href: '/suspensao-automotiva', label: 'Suspensão Automotiva' },
+  { href: '/revisao-eletrica', label: 'Revisão Elétrica' },
 ]
 
 const socials = [

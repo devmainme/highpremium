@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 
 type QuizData = {
   marca: string
+  outraMarca: string
   faixaAno: string
   prazo: string
   nome: string
@@ -84,7 +85,7 @@ const TOTAL_STEPS = 4 // marca, ano, prazo, captura
 export function RevisaoForm() {
   const [step, setStep] = useState(0) // 0=não iniciado, 1-3=quiz, 4=captura
   const [data, setData] = useState<QuizData>({
-    marca: '', faixaAno: '', prazo: '', nome: '', whatsapp: '',
+    marca: '', outraMarca: '', faixaAno: '', prazo: '', nome: '', whatsapp: '',
   })
   const [errors, setErrors] = useState<Errors>({})
   const [submitting, setSubmitting] = useState(false)
@@ -108,6 +109,8 @@ export function RevisaoForm() {
 
   function selectOption(field: keyof QuizData, value: string) {
     setData((prev) => ({ ...prev, [field]: value }))
+    // Se "Outra marca" for selecionada, não avança automaticamente — aguarda o campo de texto
+    if (field === 'marca' && value === 'Outra marca') return
     setTimeout(() => {
       pushGtm('quiz_step_complete', { step, field, value: '[resposta_selecionada]' })
       setStep((s) => s + 1)
@@ -146,7 +149,7 @@ export function RevisaoForm() {
       'Olá! Vim pelo site da High Premium e gostaria de solicitar um orçamento para revisão do meu veículo.',
       '',
       `Nome: ${data.nome}`,
-      `Marca: ${data.marca}`,
+      `Marca: ${data.marca === 'Outra marca' ? data.outraMarca || 'Outra marca' : data.marca}`,
       `Faixa de ano: ${data.faixaAno}`,
       `Pretendo realizar o serviço: ${data.prazo}`,
       '',
@@ -230,6 +233,30 @@ export function RevisaoForm() {
               />
             ))}
           </div>
+          {data.marca === 'Outra marca' && (
+            <div className="mt-4 grid gap-3">
+              <input
+                type="text"
+                placeholder="Digite a marca do seu veículo *"
+                value={data.outraMarca}
+                onChange={(e) => setData((prev) => ({ ...prev, outraMarca: e.target.value }))}
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-brand/60"
+                autoFocus
+              />
+              <button
+                type="button"
+                disabled={!data.outraMarca.trim()}
+                onClick={() => {
+                  if (!data.outraMarca.trim()) return
+                  pushGtm('quiz_step_complete', { step, field: 'marca', value: '[resposta_selecionada]' })
+                  setStep((s) => s + 1)
+                }}
+                className="inline-flex w-full items-center justify-center rounded-full bg-brand px-7 py-3.5 font-bold uppercase tracking-wide text-ink shadow-xl shadow-brand/30 transition-transform hover:-translate-y-0.5 disabled:opacity-40"
+              >
+                Continuar
+              </button>
+            </div>
+          )}
         </QuizStep>
       )}
 
@@ -287,7 +314,7 @@ export function RevisaoForm() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand/70">Suas respostas</p>
             <ul className="grid gap-2">
               {[
-                ['Marca', data.marca],
+                ['Marca', data.marca === 'Outra marca' ? data.outraMarca || 'Outra marca' : data.marca],
                 ['Faixa de ano', data.faixaAno],
                 ['Quando realizar', data.prazo],
               ].filter(([, v]) => v).map(([label, value]) => (
