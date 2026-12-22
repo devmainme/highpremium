@@ -32,12 +32,8 @@ export const serviceMessages: Record<string, string> = {
     'Olá! Acessei o site da High Premium e gostaria de solicitar um orçamento para revisão preventiva.',
   'troca-oleo-cambio':
     'Olá! Acessei o site da High Premium e gostaria de solicitar um orçamento para troca de óleo de câmbio.',
-  'retoque-expresso':
-    'Olá! Acessei o site da High Premium e gostaria de solicitar uma avaliação de retoque expresso.',
   'suspensao-automotiva':
     'Olá! Acessei o site da High Premium e gostaria de agendar uma avaliação de suspensão.',
-  'amassado-expresso':
-    'Olá! Acessei o site da High Premium e gostaria de solicitar uma avaliação de amassado expresso.',
   'revisao-eletrica':
     'Olá! Acessei o site da High Premium e gostaria de agendar um diagnóstico elétrico.',
   default:
